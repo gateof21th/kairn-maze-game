@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPERWAKE — a flooded maze chart</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="topbar">
+    <div id="brand">
+      <h1>PAPER<span>WAKE</span></h1>
+      <p id="tagline">sail the flooded archive &middot; chart it before the ink eel charts you</p>
+    </div>
+    <div id="hud" aria-label="run status">
+      <div class="stat"><label>CHART</label><strong id="hud-level">1 / 5</strong></div>
+      <div class="stat"><label>TIME</label><strong id="hud-time">0:00.0</strong></div>
+      <div class="stat"><label>MOVES</label><strong id="hud-moves">0</strong></div>
+      <div class="stat"><label>MOON SEALS</label><strong id="hud-seals">0 / 2</strong></div>
+      <div class="stat wide"><label>LANTERN OIL</label><div id="oil-track"><div id="oil-fill"></div></div></div>
+      <div class="stat"><label>SCORE</label><strong id="hud-score">0</strong></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="880" height="548"></canvas>
+      <div id="banner" class="hidden">
+        <h2 id="banner-title">PAPERWAKE</h2>
+        <p id="banner-text"></p>
+        <button id="banner-button" type="button">Set sail</button>
+      </div>
+      <div id="toast" class="hidden"></div>
+    </div>
+
+    <aside id="side">
+      <div class="panel" id="chart-panel">
+        <h2>YOUR CHART <span id="chart-pct">0% inked</span></h2>
+        <canvas id="chart" width="300" height="176"></canvas>
+        <p class="panel-note">The parchment only remembers water you have actually sailed. The gate is inked in red once a ping finds it.</p>
+      </div>
+      <div class="panel" id="objective-panel">
+        <h2>THE RUN</h2>
+        <p id="objective">Collect every moon seal, then reach the red sluice gate.</p>
+        <ul id="legend">
+          <li><i class="sw boat"></i> paper boat (you)</li>
+          <li><i class="sw seal"></i> moon seal — opens the gate</li>
+          <li><i class="sw gate"></i> sluice gate — the way out</li>
+          <li><i class="sw eel"></i> ink eel — it follows your wake</li>
+          <li><i class="sw current"></i> current — pushes you one cell</li>
+          <li><i class="sw oil"></i> oil flask — refills the lantern</li>
+        </ul>
+      </div>
+      <div class="panel" id="controls-panel">
+        <h2>HELM</h2>
+        <p><kbd>W A S D</kbd> / <kbd>&larr;&uarr;&darr;&rarr;</kbd> sail &middot; hold <kbd>Shift</kbd> to hurry</p>
+        <p><kbd>Space</kbd> or <b>click the water</b> — lantern ping (costs oil, reveals seals + gate)</p>
+        <p><b>Click a charted cell</b> to sail there &middot; <kbd>R</kbd> restart chart &middot; <kbd>P</kbd> pause &middot; <kbd>M</kbd> mute</p>
+        <div id="buttons">
+          <button id="btn-ping" type="button">Ping</button>
+          <button id="btn-restart" type="button">Restart</button>
+          <button id="btn-pause" type="button">Pause</button>
+          <button id="btn-sound" type="button">Sound on</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <footer id="foot">Five flooded charts. Wrong turns burn oil and time — and every wake you leave is a road the eel can follow.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
